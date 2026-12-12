@@ -19,14 +19,18 @@
 <meta name="twitter:description" content="Product designer and builder in New York, shipping tools from start to finish." />
 <meta name="twitter:image" content="https://riyashrestha.design/assets/og-preview.jpg?v=3" />
 <meta name="twitter:image:alt" content="Riya Shrestha's portfolio homepage" />
-<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" />
-<link rel="icon" href="favicon-32.png?v=1" sizes="32x32" type="image/png" />
+<link rel="icon" href="favicon-32.png?v=5" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="favicon-32-dark.png?v=6" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="favicon.svg?v=5" sizes="any" type="image/svg+xml" id="favicon" />
+<!-- Chrome ignores a dark-mode rule inside an SVG favicon, so swap to the
+     white-on-black file in dark mode, and again if the mode changes. -->
+<script>(function(){var m=matchMedia('(prefers-color-scheme: dark)'),l=document.getElementById('favicon');function s(){l.href=m.matches?'favicon-dark.svg?v=6':'favicon.svg?v=5';}s();m.addEventListener('change',s);})();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon-photo.png?v=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="transition.css?v=92" />
-<link rel="stylesheet" href="styles.css?v=474" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@700&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="transition.css?v=97" />
+<link rel="stylesheet" href="styles.css?v=507" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Observer.min.js" defer></script>
@@ -60,9 +64,9 @@
 <div class="stage" id="stage">
 <div class="page">
 
-  <a href="index.html" class="home-name">Riya Shrestha</a>
+  <a href="index.html" class="home-name" aria-label="Riya Shrestha, home"><span class="home-logo" aria-hidden="true">Riya.</span></a>
   <nav class="nav">
-    <a href="index.html" class="nav-logo" aria-label="Riya Shrestha, home"></a>
+    <a href="index.html" class="nav-logo nav-logo--ry" aria-label="Riya Shrestha, home"></a>
     <div class="nav-tabs">
       <a href="#work" class="nav-link active" data-text="work"><span class="txt">work</span></a>
       <a href="lab.html" class="nav-link" data-text="lab"><span class="txt">lab</span></a>
@@ -70,6 +74,7 @@
       <span class="nav-sep" aria-hidden="true"></span>
       <a href="https://drive.google.com/file/d/1MjZRS-VFL3iZb-hdfJ6qo4EGznF8m0Jv/view?usp=sharing" class="nav-link" data-text="resume" target="_blank" rel="noopener"><span class="txt">resume</span></a>
       <a href="mailto:riyashresthanepal@gmail.com?subject=Hello%20from%20your%20portfolio" class="nav-link" data-text="contact"><span class="txt">contact</span></a>
+      <button type="button" class="trail-toggle" role="switch" aria-checked="true" aria-label="Text trail" data-tip="Turn off trail"><span class="trail-toggle-knob"></span></button>
     </div>
   </nav>
 
@@ -85,17 +90,17 @@
 
     <div class="profile">
       <h1 class="profile-statement">
-        <span class="statement-line">Riya is</span>
-        <span class="statement-line">a <span class="statement-link" data-goto="0,1,3">product</span></span>
-        <span class="statement-line statement-wide"><span class="statement-link" data-goto="0,1,3">designer</span> <span class="statement-gap" aria-hidden="true"></span>&amp; <span class="statement-link" data-goto="2,4">builder</span></span>
-        <span class="statement-line statement-right">shipping tools</span>
-        <span class="statement-line statement-last"><span>start to finish</span> <span class="statement-tag statement-note">[ Born in Kathmandu<br>Based in New York ]</span></span>
+        <span class="statement-line">RIYA IS</span>
+        <span class="statement-line"><span class="statement-link" data-goto="0,1,3">PRODUCT</span> <span class="statement-link" data-goto="0,1,3">DESIGNER</span></span>
+        <span class="statement-line statement-indent-in"><span class="statement-script">in</span> NEW YORK</span>
+        <span class="statement-line statement-indent-for">FOR HIGH-STAKES</span>
+        <span class="statement-line">B2B PLATFORMS</span>
       </h1>
     </div>
 
     <div class="carousel-wrap">
       <div class="carousel" id="carousel">
-        <div class="slide is-active" data-index="0" data-href="case-study-widget-builder.html">
+        <div class="slide is-active" data-index="0" data-view-label="Read case study" data-card-tags="Workspace Builder|B2B SaaS" data-href="case-study-widget-builder.html">
           <div class="slide-inner">
             <img class="slide-img" src="assets/clevero-hero-closeup.jpg" alt="Close-up of the Clevero Widget Builder dashboard on a tablet, over a soft green background" />
             <img class="slide-blur" src="assets/clevero-hero-closeup.jpg" alt="" aria-hidden="true" />
@@ -103,7 +108,7 @@
           </div>
         </div>
 
-        <div class="slide below" data-index="1" data-href="case-study-pro-data-dashboard.html">
+        <div class="slide below" data-index="1" data-view-label="Read case study" data-card-tags="Internal Tool|Data Viz" data-href="case-study-pro-data-dashboard.html">
           <div class="slide-inner">
             <img class="slide-img" src="assets/hero-top.png" alt="PRO Data Dashboard on a laptop" />
             <img class="slide-blur" src="assets/hero-top.png" alt="" aria-hidden="true" />
@@ -111,7 +116,7 @@
           </div>
         </div>
 
-        <div class="slide" data-index="2" data-href="https://www.figma.com/deck/8Rh7qRUJgig2DWL7YoGnmu">
+        <div class="slide" data-index="2" data-badge="AI Build" data-view-label="View case study deck" data-card-tags="AI Agent|Automation" data-href="https://www.figma.com/deck/8Rh7qRUJgig2DWL7YoGnmu">
           <div class="slide-inner">
             <img class="slide-img" src="assets/kurti-agent-thumb.jpg?v=4" alt="Kurti Video Agent — a WhatsApp video turned into an edited TikTok, over the agent's workflow" />
             <img class="slide-blur" src="assets/kurti-agent-thumb.jpg?v=4" alt="" aria-hidden="true" />
@@ -119,14 +124,14 @@
           </div>
         </div>
 
-        <div class="slide" data-index="3" data-soon>
+        <div class="slide" data-index="3" data-card-tags="EdTech|Gamification" data-soon>
           <div class="slide-inner">
             <img class="slide-img" src="assets/pro-challenges-hero.jpg" alt="Programiz PRO Challenges shown on a laptop, displaying a Pronic number coding challenge" />
             <img class="slide-blur" src="assets/pro-challenges-hero.jpg" alt="" aria-hidden="true" />
           </div>
         </div>
 
-        <div class="slide above" data-index="4" data-href="https://found-marketing.vercel.app/">
+        <div class="slide above" data-index="4" data-badge="AI Build" data-view-label="View live app" data-card-tags="Consumer|Speculative" data-href="https://found-marketing.vercel.app/">
           <div class="slide-inner">
             <img class="slide-img" src="assets/found-hero.png" alt="Found — a hand holding a phone showing a post in the Found app, beside the FOUND. wordmark and real-world inspiration photos" />
             <img class="slide-blur" src="assets/found-hero.png" alt="" aria-hidden="true" />
@@ -142,7 +147,7 @@
     <article class="project-details">
       <div class="project-panel is-active" data-index="0">
         <div class="project-summary">
-          <h2 class="project-title"><span class="project-name">Widget Builder<span class="project-colon">:</span></span> <span class="project-headline">Cutting custom dashboard engineering requests by 75% through a no-code widget builder</span></h2>
+          <h2 class="project-title"><span class="project-name">Widget Builder<span class="project-colon">:</span></span> <span class="project-headline">Cutting dashboard dev requests by 75% with a configurable widget builder</span></h2>
         </div>
         <div class="project-meta">
           <div class="meta-block">
@@ -163,7 +168,7 @@
 
       <div class="project-panel" data-index="1">
         <div class="project-summary">
-          <h2 class="project-title"><span class="project-name">PRO Data Dashboard<span class="project-colon">:</span></span> <span class="project-headline">Replacing ad-hoc data pulls with self-serve analytics across Programiz</span></h2>
+          <h2 class="project-title"><span class="project-name">PRO Data Dashboard<span class="project-colon">:</span></span> <span class="project-headline">From 4 weekly analyst requests to live, company-wide KPI tracking</span></h2>
         </div>
         <div class="project-meta">
           <div class="meta-block">
@@ -268,14 +273,16 @@
 
 </div>
 </div>
-<script src="script.js?v=210" defer></script>
-<script src="grid.js?v=135" defer></script>
+<script src="script.js?v=211" defer></script>
+<script src="grid.js?v=139" defer></script>
 <script src="carousel-goo.js?v=36" defer></script>
 <script src="spacing.js?v=20" defer></script>
 <script src="transition.js?v=84"></script>
 <script src="marbles.js?v=16" defer></script>
-<script src="smear.js?v=56" defer></script>
+<script src="smear.js?v=57" defer></script>
 <script src="textmelt.js?v=43" defer></script>
 <script src="tint.js?v=3" defer></script>
+<!-- Visitor stats (GoatCounter, no cookies): riya-portfolio.goatcounter.com -->
+<script data-goatcounter="https://riya-portfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

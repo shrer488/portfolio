@@ -9,8 +9,8 @@
   --ink-70: rgba(0, 0, 0, 0.7);
   --ink-40: rgba(0, 0, 0, 0.4);
   --bg: #fafafa;
-  --font-sans: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;   /* was Bodoni Moda SC; the site uses its own sans everywhere now */
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;   /* was Bodoni Moda SC; the site uses its own sans everywhere now */
 }
 
 * {
@@ -1112,8 +1112,8 @@ html.photo-wait .profile-time {
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.3);
-  transition: opacity 0.15s ease, transform 0.2s ease;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Arrives as a blob: a soft droplet that swells, wobbles out of shape
@@ -1133,7 +1133,6 @@ html.photo-wait .profile-time {
 .view-cursor.visible {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
-  animation: view-blob-in 0.55s cubic-bezier(0.3, 0.9, 0.4, 1);
 }
 
 .view-cursor > * {
@@ -1145,7 +1144,7 @@ html.photo-wait .profile-time {
 }
 
 .view-cursor.visible > * {
-  animation: view-label-in 0.55s ease;
+  animation: none;
 }
 
 @keyframes view-blob-in {
@@ -1387,7 +1386,6 @@ html.photo-wait .profile-time {
 
   .slide.is-active .slide-inner {
     opacity: 1;
-    box-shadow: 0 12px 24px 0 rgba(0, 0, 0, 0.1);
   }
 
   .slide-blur,
@@ -1852,7 +1850,7 @@ html.is-grid-leaving .cursor-hint {
   z-index: 6;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 112px 32px;
+  gap: 140px 32px;
   align-content: start;
   padding: 300px 0 72px;
   overflow-y: auto;
@@ -1938,7 +1936,6 @@ html.is-grid-leaving .work-grid {
   overflow: hidden;
   border-radius: 2px;
   background: #fff;
-  box-shadow: 0 12px 28px -16px rgba(13, 31, 33, 0.35);
 }
 
 .work-card-media img,
@@ -2454,4 +2451,439 @@ html body .profile-statement {
   font-weight: 700;
   letter-spacing: -0.045em;
   word-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------------
+   Homepage header (desktop): the "RY" logo at the top left; the big
+   heading left-aligned below it, sized to the window (69px at 1440),
+   with "FOR HIGH-STAKES" ending under "NEW YORK"; three highlights at the
+   right, their last line level with the heading's last line; the
+   projects start below.
+   ------------------------------------------------------------------ */
+.profile-highlights {
+  display: none;
+}
+
+/* The heading is typed in its own capitals ("a", "in" stay small). */
+html body .profile-statement {
+  text-transform: none;
+}
+
+@media (min-width: 781px) {
+  :root {
+    --hero-f: clamp(40px, 4.8vw, 80px);
+  }
+
+  /* The logo: "Riya." in heavy type inside a thick outlined pill,
+     level with the nav. */
+  html.is-grid .home-name {
+    display: block;
+    left: 32px;
+    top: 29px;
+    text-transform: none;
+  }
+
+  .home-logo {
+    display: block;
+    padding: 0 9px 1px;   /* capitals centred in the pill */
+    border: 2px solid #000;
+    border-radius: 999px;
+    background: transparent;
+    color: #000;
+    font-family: "Helvetica Neue", Helvetica, "Inter Tight", Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+
+  html body .profile {
+    left: 32px;
+    right: 28px;
+    top: calc(var(--hero-f) * 2.5);
+    bottom: auto;
+    width: auto;
+    transform: none;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    align-items: last baseline;
+    gap: 40px;
+  }
+
+  html body .profile-statement {
+    font-size: var(--hero-f);
+    line-height: 0.97;
+    letter-spacing: -0.04em;
+    word-spacing: 0;
+    text-transform: none;
+    flex: none;
+    white-space: nowrap;
+  }
+
+  html body .statement-gap {
+    display: inline-block;
+    width: 0.3em;
+  }
+
+  .profile-highlights {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(14px, 1.3vw, 21px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-align: right;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  .profile-highlights span {
+    white-space: nowrap;
+  }
+
+  html body .work-grid {
+    padding-top: calc(var(--hero-f) * 8.25);
+  }
+}
+
+@media (max-width: 780px) {
+  /* The homepage's logo on phones: the "Riya." pill, a size down. */
+  html body .nav .nav-logo.nav-logo--ry {
+    flex: none;
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 0.35px 6px 0.65px;   /* capitals centred in the pill */
+    border: 1.6px solid #000;
+    border-radius: 999px;
+    background: transparent;
+    color: #000;
+    font-family: "Helvetica Neue", Helvetica, "Inter Tight", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  html body .nav .nav-logo.nav-logo--ry::before {
+    content: 'Riya.';
+  }
+
+  /* The longest line, "DESIGNER in NEW YORK", fills the width inside
+     the 24px margins; "FOR HIGH-STAKES" ends under "NEW YORK". */
+  html body .profile-statement {
+    width: max-content;
+    font-size: calc((100vw - 48px) / 11.8);
+    line-height: 1;
+  }
+
+  html body .statement-right {
+    text-align: right;
+  }
+
+  html body .statement-gap {
+    display: inline-block;
+    width: 0.3em;
+  }
+}
+
+/* The trail switch at the end of the homepage nav (smear.js): a small
+   outlined track with a round knob, right and black while the trail is
+   on, left and grey once it's off. Mouse only, like the trail itself. */
+.trail-toggle {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 781px) {
+  .trail-toggle.is-ready {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 36px;
+    height: 20px;
+    margin: 0 0 0 2px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.45);
+    border-radius: 10px;
+    background: none;
+    cursor: pointer;
+  }
+
+  .trail-toggle-knob {
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: #555;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+  }
+
+  .trail-toggle[aria-checked="true"] .trail-toggle-knob {
+    transform: translateX(16px);
+    background: #000;
+  }
+
+  /* The tooltip: a small black pill below the switch. */
+  .trail-toggle::after {
+    content: attr(data-tip);
+    position: absolute;
+    right: -4px;
+    top: calc(100% + 10px);
+    padding: 6px 9px 5px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-3px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .trail-toggle:hover::after,
+  .trail-toggle:focus-visible::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* "in" in a formal script (Pinyon Script, loaded in index.html), sitting
+   on the line's baseline between "DESIGNER" and "NEW YORK". */
+html body .statement-script {
+  font-family: 'Pinyon Script', 'Snell Roundhand', cursive;
+  font-weight: 400;
+  font-size: 1.12em;
+  line-height: 0;   /* its tall loops don't open up the line */
+  letter-spacing: 0;
+  margin-right: 0.04em;
+}
+
+@media (min-width: 781px) {
+  html body .statement-gap {
+    width: 0.55em;
+  }
+}
+
+/* The heading's stepped lines: "in NEW YORK" a little in, "FOR
+   HIGH-STAKES" further in. */
+html body .statement-indent-in {
+  padding-left: 1.2em;
+}
+
+html body .statement-indent-for {
+  padding-left: 3.5em;
+}
+
+@media (max-width: 780px) {
+  /* The widest line is now the stepped-in "FOR HIGH-STAKES". */
+  html body .profile-statement {
+    font-size: calc((100vw - 48px) / 13.2);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Project cards' text, as in Figma (Frame 15982): 40px under the
+   picture, a 21px row (name | year at the left, two tag chips at the
+   right), 16px, then the headline, 500px wide. Helvetica Neue Medium
+   throughout, no extra letter spacing, smoothed like Figma draws it.
+   ------------------------------------------------------------------ */
+.work-card {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html body .work-card-media {
+  margin-bottom: 40px;
+}
+
+html body .work-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 21px;
+  margin-bottom: 16px;
+}
+
+.work-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+html body .work-card-name,
+html body .work-card-date {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-variant-numeric: normal;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* The thin upright line between the name and the year. */
+.work-card-sep {
+  flex: none;
+  width: 1px;
+  height: 14px;
+  background: rgba(35, 35, 35, 0.2);
+}
+
+.work-card-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.work-card-chip {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.05);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+html body .work-card-title {
+  max-width: 500px;
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #000;
+}
+
+/* Phones: the same card, a size down. */
+@media (max-width: 780px) {
+  html body .work-card-media {
+    margin-bottom: 20px;
+  }
+
+  .work-card {
+    min-width: 0;
+  }
+
+  /* The chips drop under the name and year when they don't fit. */
+  html body .work-card-head {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    margin-bottom: 12px;
+    min-height: 0;
+  }
+
+  .work-card-meta {
+    gap: 8px;
+  }
+
+  html body .work-card-name,
+  html body .work-card-date,
+  .work-card-chip {
+    font-size: 12px;
+  }
+
+  .work-card-sep {
+    height: 11px;
+  }
+
+  .work-card-chips {
+    gap: 6px;
+  }
+
+  .work-card-chip {
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  html body .work-card-title {
+    font-size: 19px;
+  }
+}
+
+/* AI builds: a small black "AI Build" label in a notch cut out of the
+   picture's top-left corner (grid.js cuts the notch to fit). The picture
+   lives in .work-card-frame so the cut stays still while it zooms. */
+.work-card-media.has-badge {
+  background: transparent;
+}
+
+.work-card-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #fff;
+}
+
+.work-card-badge {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 3;
+  padding: 4px 10px 3px;
+  border-radius: 5px;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+  pointer-events: none;
+}
+
+/* The project images get the case studies' image edge: a 1px line at
+   10% black and 4px corners, drawn over the picture. On the AI builds the
+   line follows the notch instead (grid.js draws it, .work-card-outline). */
+html body .work-card-media {
+  border-radius: 4px;
+}
+
+.work-card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.work-card-media.has-badge::after {
+  content: none;
+}
+
+.work-card-outline {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }

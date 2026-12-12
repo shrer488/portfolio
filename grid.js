@@ -19,6 +19,7 @@
   var grid = document.createElement('div');
   grid.className = 'work-grid';
   grid.setAttribute('aria-label', 'Projects');
+  var notchCards = [];
   slides.forEach(function (slide) {
     var i = slide.getAttribute('data-index');
     var panel = document.querySelector('.project-panel[data-index="' + i + '"]');
@@ -71,24 +72,62 @@
         hideT = setTimeout(function () { v.pause(); }, 600);
       });
     }
+    // AI builds (the slide's data-badge) get a small black label in a
+    // notch cut out of the picture's top-left corner. The picture sits in
+    // its own frame so the cut stays put while the picture zooms on hover.
+    var badgeText = slide.getAttribute('data-badge');
+    if (badgeText) {
+      var frame = document.createElement('span');
+      frame.className = 'work-card-frame';
+      while (media.firstChild) frame.appendChild(media.firstChild);
+      media.appendChild(frame);
+      media.classList.add('has-badge');
+      var badge = document.createElement('span');
+      badge.className = 'work-card-badge';
+      badge.textContent = badgeText;
+      media.appendChild(badge);
+      notchCards.push({ media: media, frame: frame, badge: badge });
+    }
     a.appendChild(media);
-    // The name, then the headline, then the feature tags.
+    // The card's text (Figma, Frame 15982): a row with the name, a thin
+    // line and the year at the left and the card's two tags (the slide's
+    // data-card-tags, split on "|") as soft chips at the right; then the
+    // headline below.
     var head = document.createElement('span');
     head.className = 'work-card-head';
+    var meta = document.createElement('span');
+    meta.className = 'work-card-meta';
     var nm = document.createElement('span');
     nm.className = 'work-card-name';
     nm.textContent = name;
-    head.appendChild(nm);
-    // The project's year (its Timeline) at the right, level with the name.
+    meta.appendChild(nm);
+    // The project's year (its Timeline), after the name.
     var year = '';
     if (panel) Array.prototype.forEach.call(panel.querySelectorAll('.meta-label'), function (l) {
       if (/timeline/i.test(l.textContent) && l.nextElementSibling) year = l.nextElementSibling.textContent.trim();
     });
     if (year) {
+      var sep = document.createElement('span');
+      sep.className = 'work-card-sep';
+      sep.setAttribute('aria-hidden', 'true');
+      meta.appendChild(sep);
       var yr = document.createElement('span');
       yr.className = 'work-card-date';
       yr.textContent = year;
-      head.appendChild(yr);
+      meta.appendChild(yr);
+    }
+    head.appendChild(meta);
+    var chipList = (slide.getAttribute('data-card-tags') || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (chipList.length) {
+      var chips = document.createElement('span');
+      chips.className = 'work-card-chips';
+      chipList.forEach(function (c) {
+        var ch = document.createElement('span');
+        ch.className = 'work-card-chip';
+        ch.textContent = c;
+        chips.appendChild(ch);
+      });
+      head.appendChild(chips);
     }
     a.appendChild(head);
     var h = document.createElement('span');
@@ -103,17 +142,6 @@
       d.textContent = descEl.textContent;
       a.appendChild(d);
     }
-    if (tags.length) {
-      var t = document.createElement('span');
-      t.className = 'work-card-tags';
-      tags.forEach(function (tag) {
-        var s = document.createElement('span');
-        s.textContent = tag.text;
-        if (tag.type) { s.className = 'work-card-type'; s.setAttribute('data-type', tag.type); }
-        t.appendChild(s);
-      });
-      a.appendChild(t);
-    }
     // The same "View" pill as the carousel's images follows the pointer.
     var vc = document.getElementById('viewCursor');
     if (vc && canHover) {
@@ -125,7 +153,7 @@
       media.addEventListener('mouseenter', function (e) {
         follow(e);
         vc.classList.toggle('is-external', a.target === '_blank');
-        vc.querySelector('.view-label').textContent = a.classList.contains('is-soon') ? 'Coming Soon' : 'View';
+        vc.querySelector('.view-label').textContent = a.classList.contains('is-soon') ? 'Coming Soon' : (slide.getAttribute('data-view-label') || 'View');
         vc.classList.add('visible');
         media.style.cursor = 'none';
         media.addEventListener('mousemove', follow);
@@ -147,6 +175,57 @@
     grid.appendChild(a);
   });
   page.appendChild(grid);
+
+  // Cut each AI build's notch to fit its label: an L-shaped mask, the
+  // label's box (plus room around it) taken out of the top-left corner,
+  // every corner of the cut rounded. Measured once fonts are in, and again
+  // if the label changes size.
+  function cutNotch(c) {
+    var b = c.badge;
+    var W = Math.round(b.offsetLeft + b.offsetWidth + 9);
+    var H = Math.round(b.offsetTop + b.offsetHeight + 8);
+    if (!b.offsetWidth) return;
+    var r = 10, BW = W + r, BH = H + r;
+    var d = 'M' + W + ',' + r + 'A' + r + ',' + r + ' 0 0 1 ' + BW + ',0L' + BW + ',' + BH + 'L0,' + BH +
+      'L0,' + (H + r) + 'A' + r + ',' + r + ' 0 0 1 ' + r + ',' + H + 'L' + (W - r) + ',' + H +
+      'A' + r + ',' + r + ' 0 0 0 ' + W + ',' + (H - r) + 'Z';
+    var svg = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='" + BW + "' height='" + BH + "'%3E%3Cpath d='" + d + "'/%3E%3C/svg%3E\")";
+    var full = 'linear-gradient(#000,#000)';
+    var img = svg + ',' + full + ',' + full;
+    var pos = '0 0,' + BW + 'px 0,0 ' + BH + 'px';
+    var size = BW + 'px ' + BH + 'px,100% 100%,100% 100%';
+    // The image's thin border (as in the case studies), drawn along the
+    // cut too: the whole outline, 1px inside the shape.
+    var MW = c.media.offsetWidth, MH = c.media.offsetHeight, q = 4;
+    if (MW && MH) {
+      var o = 'M' + W + ',' + r + 'A' + r + ',' + r + ' 0 0 1 ' + (W + r) + ',0L' + (MW - q) + ',0A' + q + ',' + q + ' 0 0 1 ' + MW + ',' + q +
+        'L' + MW + ',' + (MH - q) + 'A' + q + ',' + q + ' 0 0 1 ' + (MW - q) + ',' + MH + 'L' + q + ',' + MH + 'A' + q + ',' + q + ' 0 0 1 0,' + (MH - q) +
+        'L0,' + (H + r) + 'A' + r + ',' + r + ' 0 0 1 ' + r + ',' + H + 'L' + (W - r) + ',' + H + 'A' + r + ',' + r + ' 0 0 0 ' + W + ',' + (H - r) + 'Z';
+      if (!c.outline) {
+        c.outline = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        c.outline.setAttribute('class', 'work-card-outline');
+        c.outline.setAttribute('aria-hidden', 'true');
+        c.media.appendChild(c.outline);
+      }
+      var cid = 'notch-' + notchCards.indexOf(c);
+      c.outline.setAttribute('viewBox', '0 0 ' + MW + ' ' + MH);
+      c.outline.innerHTML = '<defs><clipPath id="' + cid + '"><path d="' + o + '"/></clipPath></defs>' +
+        '<path d="' + o + '" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="2" clip-path="url(#' + cid + ')"/>';
+    }
+    ['mask', 'webkitMask'].forEach(function (k) {
+      c.frame.style[k + 'Image'] = img;
+      c.frame.style[k + 'Position'] = pos;
+      c.frame.style[k + 'Size'] = size;
+      c.frame.style[k + 'Repeat'] = 'no-repeat';
+    });
+  }
+  function cutAll() { notchCards.forEach(cutNotch); }
+  cutAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(cutAll);
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(cutAll);
+    notchCards.forEach(function (c) { ro.observe(c.badge); ro.observe(c.media); });
+  }
 
   // First view: the projects wait (html.cards-wait, set in index.html's
   // head) until the page's text is most of the way melted in, then come in

@@ -4,14 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Lab — Riya Shrestha</title>
-<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" />
-<link rel="icon" href="favicon-32.png?v=1" sizes="32x32" type="image/png" />
+<link rel="icon" href="favicon-32.png?v=5" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="favicon-32-dark.png?v=6" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="favicon.svg?v=5" sizes="any" type="image/svg+xml" id="favicon" />
+<!-- Chrome ignores a dark-mode rule inside an SVG favicon, so swap to the
+     white-on-black file in dark mode, and again if the mode changes. -->
+<script>(function(){var m=matchMedia('(prefers-color-scheme: dark)'),l=document.getElementById('favicon');function s(){l.href=m.matches?'favicon-dark.svg?v=6':'favicon.svg?v=5';}s();m.addEventListener('change',s);})();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="play.css?v=102" />
+<link rel="stylesheet" href="play.css?v=103" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&display=swap" />
-<link rel="stylesheet" href="transition.css?v=92" />
+<link rel="stylesheet" href="transition.css?v=97" />
 </head>
 <body>
 <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
@@ -187,5 +191,7 @@
 
 <script src="transition.js?v=84"></script>
 <script src="smear.js?v=55" data-smear=".nav-link" defer></script>
+<!-- Visitor stats (GoatCounter, no cookies): riya-portfolio.goatcounter.com -->
+<script data-goatcounter="https://riya-portfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

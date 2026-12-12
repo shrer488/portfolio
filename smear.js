@@ -197,8 +197,29 @@
     return panel && !panel.classList.contains('is-active') ? null : el;
   }
 
+  // The nav's trail switch (homepage): turns the text trail off and on,
+  // remembered between visits. Letters already wet just dry off.
+  var trailOn = true;
+  try { trailOn = localStorage.getItem('trail') !== 'off'; } catch (err) {}
+  var sw = document.querySelector('.trail-toggle');
+  function setTrail(on) {
+    trailOn = on;
+    document.documentElement.classList.toggle('trail-off', !on);
+    if (sw) {
+      sw.setAttribute('aria-checked', on ? 'true' : 'false');
+      sw.setAttribute('data-tip', on ? 'Turn off trail' : 'Turn on trail');
+    }
+    try { localStorage.setItem('trail', on ? 'on' : 'off'); } catch (err) {}
+  }
+  setTrail(trailOn);
+  if (sw) {
+    sw.classList.add('is-ready');
+    sw.addEventListener('click', function () { setTrail(!trailOn); });
+  }
+
   document.addEventListener('mousemove', function (e) {
     var x = e.clientX, y = e.clientY;
+    if (!trailOn) { px = x; py = y; return; }
     var any = false;
     // Sample the whole segment travelled since the last event.
     var dx = px === null ? 0 : x - px, dy = py === null ? 0 : y - py;

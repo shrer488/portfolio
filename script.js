@@ -117,7 +117,7 @@ window.addEventListener('load', function () {
       if (viewCursor) {
         moveCursor(e);
         viewCursor.classList.toggle('is-external', isExternal(inner));
-        viewCursor.querySelector('.view-label').textContent = isSoon(inner) ? 'Coming Soon' : 'View';
+        viewCursor.querySelector('.view-label').textContent = isSoon(inner) ? 'Coming Soon' : ((inner.closest('.slide') || inner).getAttribute('data-view-label') || 'View');
         viewCursor.classList.add('visible');
         inner.style.cursor = 'none';
         inner.addEventListener('mousemove', moveCursor);
